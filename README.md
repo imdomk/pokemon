@@ -1,6 +1,14 @@
 # RX·DEX
 
-Pokédex funcional construida con Angular 18 para estudiar arquitectura reactiva a nivel intermedio/senior.
+Pokédex funcional construida con Angular 21 para estudiar arquitectura reactiva a nivel intermedio/senior.
+
+## Stack
+
+- Angular 21.2
+- NgRx 21.1
+- RxJS 7.8
+- TypeScript 5.9
+- Node.js `^20.19`, `^22.12` o `^24.0`
 
 ## Qué demuestra
 
@@ -15,6 +23,7 @@ Pokédex funcional construida con Angular 18 para estudiar arquitectura reactiva
 ## Ejecutar
 
 ```bash
+npm install
 npm start
 ```
 
@@ -39,4 +48,8 @@ La separación es intencional: los filtros de presentación no necesitan entrar 
 
 ## Seguridad
 
-Este proyecto conserva Angular 18 porque es parte del objetivo didáctico. `npm audit --omit=dev` reporta 10 avisos altos en esa línea histórica y solo propone resolverlos con una actualización mayor. Úsalo como laboratorio; antes de publicarlo, migra Angular y NgRx a una versión con soporte activo.
+El proyecto usa una versión de Angular con soporte vigente. Verifica periódicamente las dependencias con:
+
+```bash
+npm audit
+```

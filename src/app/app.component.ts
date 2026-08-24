@@ -4,7 +4,6 @@ import { PokedexFacade } from './features/pokedex/pokedex.facade';
 
 @Component({
   selector: 'app-root',
-  standalone: true,
   imports: [AsyncPipe, DecimalPipe, TitleCasePipe],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
