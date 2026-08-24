@@ -19,6 +19,15 @@ Pokédex funcional construida con Angular 21 para estudiar arquitectura reactiva
 - Facade: único punto de entrada para la vista; combina estado local y global.
 - RxJS: `map`, `debounceTime`, `distinctUntilChanged`, `switchMap`, `catchError`, `retry`, `combineLatest`, `shareReplay`, `startWith`, `tap` y `takeUntilDestroyed`.
 - Angular standalone, `OnPush` y control flow (`@if`, `@for`).
+- Rutas lazy con precarga automática después de la primera navegación.
+
+## Rutas
+
+- `/pokedex`: catálogo, búsqueda y guía.
+- `/pokemon/:id`: ficha enlazable de una especie.
+- `/favorites`: selección personal en una vista independiente.
+
+Las páginas se descargan bajo demanda. Angular precarga las restantes en segundo plano con `PreloadAllModules` para que la navegación posterior sea inmediata.
 
 ## Ejecutar
 
@@ -39,9 +48,10 @@ npm test -- --watch=false
 ## Flujo principal
 
 ```text
-Vista → PokedexUiService → PokedexFacade → NgRx Store/Effects → PokéAPI
-             ↑                  │                 │
-       estado local       combina streams    estado global
+Router → páginas lazy → PokedexFacade → NgRx Store/Effects → PokéAPI
+                             ↑                       │
+                    PokedexUiService            estado global
+                      estado local
 ```
 
 La separación es intencional: los filtros de presentación no necesitan entrar al store global; el catálogo remoto y sus estados de carga sí.

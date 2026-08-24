@@ -1,8 +1,8 @@
 {
   "date": "2026-08-24",
-  "framework": "empty project at first scan",
-  "fontStack": null,
-  "palette": null,
-  "motion": null,
-  "spacing": null
+  "framework": "Angular 21.2 standalone",
+  "fontStack": "Bricolage Grotesque + Plus Jakarta Sans + JetBrains Mono",
+  "palette": "OKLCH Hum tokens in tokens.css",
+  "motion": "CSS motion; no motion library",
+  "spacing": "4pt custom properties"
 }

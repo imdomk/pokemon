@@ -1,0 +1,58 @@
+@if (viewModel$ | async; as vm) {
+  <main>
+    <header class="topbar">
+      <a class="mobile-brand" routerLink="/pokedex">RX·DEX</a>
+      <p class="system-status" [class.system-status--error]="vm.error">
+        <span aria-hidden="true"></span>
+        {{ vm.error ? 'Sin conexión' : 'Conexión activa' }}
+      </p>
+      <a class="mobile-route-link" routerLink="/pokedex">Pokédex</a>
+      <p class="operator-line">{{ vm.favorites.length }} en tu lista</p>
+    </header>
+
+    <section class="workbench favorites-page" aria-labelledby="favorites-title">
+      <header class="workbench__heading">
+        <div>
+          <h1 id="favorites-title">Mis favoritos</h1>
+          <p>Tu selección personal de Kanto, reunida en un solo lugar.</p>
+        </div>
+        <div class="pokeball-mark" aria-hidden="true"><span></span></div>
+      </header>
+
+      @if (vm.error) {
+        <div class="error-banner" role="alert">
+          <strong>No se pudo actualizar.</strong>
+          <span>{{ vm.error }}</span>
+        </div>
+      }
+
+      @if (vm.loadingList && !vm.favorites.length) {
+        <div class="favorites-grid" aria-label="Cargando favoritos">
+          @for (item of [1, 2, 3, 4]; track item) {
+            <div class="favorite-card favorite-card--skeleton" aria-hidden="true"></div>
+          }
+        </div>
+      } @else {
+        <div class="favorites-grid" aria-live="polite">
+          @for (pokemon of vm.favorites; track pokemon.id) {
+            <a class="favorite-card favorite-card--large" [routerLink]="['/pokemon', pokemon.id]">
+              <img [src]="pokemon.imageUrl" [alt]="pokemon.name" width="96" height="96" />
+              <span>
+                <small>#{{ pokemon.id | number: '3.0-0' }}</small>
+                <strong>{{ pokemon.name | titlecase }}</strong>
+                <span class="favorite-card__action">Ver ficha →</span>
+              </span>
+            </a>
+          } @empty {
+            <div class="empty-state favorites-page__empty">
+              <div class="empty-state__mark" aria-hidden="true"></div>
+              <strong>Tu lista está vacía.</strong>
+              <span>Guarda especies desde su ficha para reunirlas aquí.</span>
+              <a class="control control--primary" routerLink="/pokedex">Explorar Kanto</a>
+            </div>
+          }
+        </div>
+      }
+    </section>
+  </main>
+}

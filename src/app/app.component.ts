@@ -1,20 +1,11 @@
-import { AsyncPipe, DecimalPipe, TitleCasePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { PokedexFacade } from './features/pokedex/pokedex.facade';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [AsyncPipe, DecimalPipe, TitleCasePipe],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class AppComponent {
-  private readonly facade = inject(PokedexFacade);
-  readonly viewModel$ = this.facade.viewModel$;
-
-  search(event: Event): void { this.facade.search((event.target as HTMLInputElement).value); }
-  select(id: number): void { this.facade.select(id); }
-  refresh(): void { this.facade.refresh(); }
-  toggleFavorite(id: number): void { this.facade.toggleFavorite(id); }
-}
+export class AppComponent {}

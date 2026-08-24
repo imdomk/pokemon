@@ -1,6 +1,13 @@
 [
   {
     "date": "2026-08-24",
+    "macrostructure": "Catalogue",
+    "theme": "Hum",
+    "enrichment": "none",
+    "brief": "Lazy favorites route for the Angular 21 Kanto Pokédex"
+  },
+  {
+    "date": "2026-08-24",
     "macrostructure": "Workbench",
     "theme": "Hum",
     "enrichment": "none",
