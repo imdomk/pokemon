@@ -17,5 +17,10 @@ export const routes: Routes = [
     title: 'Mis favoritos | RX·DEX',
     loadComponent: () => import('./features/favorites/favorites-page.component').then(({ FavoritesPageComponent }) => FavoritesPageComponent)
   },
+  {
+    path: 'assistant',
+    title: 'Preguntas de Kanto | RX·DEX',
+    loadComponent: () => import('./features/assistant/assistant-page.component').then(({ AssistantPageComponent }) => AssistantPageComponent)
+  },
   { path: '**', redirectTo: 'pokedex' }
 ];

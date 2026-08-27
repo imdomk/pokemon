@@ -1,0 +1,78 @@
+@if (viewModel$ | async; as vm) {
+  <main>
+    <header class="topbar">
+      <a class="mobile-brand" routerLink="/pokedex">RX·DEX</a>
+      <p class="system-status"><span aria-hidden="true"></span>Kanto disponible</p>
+      <a class="mobile-route-link" routerLink="/pokedex">Pokédex</a>
+      <a class="mobile-route-link" routerLink="/favorites">Favoritos</a>
+      <p class="operator-line">Preguntas sobre 151 especies</p>
+    </header>
+
+    <section class="assistant-page" aria-labelledby="assistant-title">
+      <header class="workbench__heading">
+        <div>
+          <h1 id="assistant-title">Preguntas de Kanto</h1>
+          <p>Consulta una especie por nombre o número y recibe una respuesta breve.</p>
+        </div>
+        <div class="pokeball-mark" aria-hidden="true"><span></span></div>
+      </header>
+
+      <div class="assistant-layout">
+        <aside class="assistant-prompts" aria-labelledby="prompts-title">
+          <h2 id="prompts-title">Prueba una pregunta</h2>
+          <p>Una especie y un dato cada vez.</p>
+          <div class="assistant-prompts__list">
+            @for (question of [
+              '¿Qué tipo es Pikachu?',
+              '¿Cuánto pesa Snorlax?',
+              '¿Qué habilidades tiene Gengar?',
+              'Estadísticas de Mewtwo'
+            ]; track question) {
+              <button type="button" [disabled]="vm.loading" (click)="askSuggestion(question)">
+                {{ question }}
+              </button>
+            }
+          </div>
+        </aside>
+
+        <section class="assistant-conversation" aria-labelledby="conversation-title">
+          <h2 id="conversation-title">Conversación</h2>
+
+          <ol class="message-list" aria-live="polite" aria-relevant="additions text">
+            @for (message of vm.messages; track message.id) {
+              <li class="message" [class.message--trainer]="message.role === 'trainer'">
+                <small>{{ message.role === 'trainer' ? 'Entrenador' : 'Pokédex' }}</small>
+                <p>{{ message.text }}</p>
+                @if (message.pokemon; as pokemon) {
+                  <a class="message__pokemon" [routerLink]="['/pokemon', pokemon.id]">
+                    <img [src]="pokemon.imageUrl" [alt]="pokemon.name" width="56" height="56" loading="lazy" />
+                    <span><strong>{{ pokemon.name | titlecase }}</strong> · Ver ficha →</span>
+                  </a>
+                }
+              </li>
+            }
+            @if (vm.loading) {
+              <li class="message message--loading" aria-label="Consultando la Pokédex">
+                <small>Pokédex</small>
+                <p>Buscando en Kanto…</p>
+              </li>
+            }
+          </ol>
+
+          <form class="assistant-form" (submit)="ask($event)">
+            <label for="assistant-question">Tu pregunta</label>
+            <div class="assistant-form__controls">
+              <input id="assistant-question" name="question" type="text" required autocomplete="off"
+                placeholder="¿Cuánto pesa Snorlax?" aria-describedby="assistant-help" />
+              <button class="control control--primary" type="submit" [class.is-loading]="vm.loading"
+                [disabled]="vm.loading" [attr.aria-busy]="vm.loading">
+                {{ vm.loading ? 'Consultando…' : 'Preguntar' }}
+              </button>
+            </div>
+            <p id="assistant-help" class="field-help">Solo especies 1–151 de Kanto.</p>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+}

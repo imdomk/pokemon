@@ -14,6 +14,7 @@ Pokédex funcional construida con Angular 21 para estudiar arquitectura reactiva
 
 - `BehaviorSubject`: conserva búsqueda y favoritos locales.
 - `Subject`: representa eventos efímeros de selección y recarga.
+- Asistente gratuito: interpreta preguntas frecuentes en el navegador y consulta PokéAPI sin claves, modelo externo ni backend.
 - NgRx Store: catálogo, selección, estados de carga y errores.
 - NgRx Effects: llamadas a PokéAPI y cancelación de peticiones obsoletas.
 - Facade: único punto de entrada para la vista; combina estado local y global.
@@ -26,6 +27,7 @@ Pokédex funcional construida con Angular 21 para estudiar arquitectura reactiva
 - `/pokedex`: catálogo, búsqueda y guía.
 - `/pokemon/:id`: ficha enlazable de una especie.
 - `/favorites`: selección personal en una vista independiente.
+- `/assistant`: preguntas breves sobre tipos, medidas, habilidades y estadísticas de Kanto.
 
 Las páginas se descargan bajo demanda. Angular precarga las restantes en segundo plano con `PreloadAllModules` para que la navegación posterior sea inmediata.
 
@@ -52,6 +54,8 @@ Router → páginas lazy → PokedexFacade → NgRx Store/Effects → PokéAPI
                              ↑                       │
                     PokedexUiService            estado global
                       estado local
+
+Preguntas → PokemonAssistantService → intérprete local → PokéAPI
 ```
 
 La separación es intencional: los filtros de presentación no necesitan entrar al store global; el catálogo remoto y sus estados de carga sí.

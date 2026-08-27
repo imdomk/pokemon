@@ -83,7 +83,8 @@ input:disabled, .control:disabled, .favorite-button:disabled { cursor: not-allow
   border-color: var(--color-accent-deep); background: var(--color-accent); color: var(--color-accent-ink);
   box-shadow: 0 var(--space-2xs) 0 var(--color-accent-deep);
 }
-.control:active, .favorite-button:active, .pokemon-row:active, .favorite-card:active, .mobile-route-link:active {
+.control:active, .favorite-button:active, .pokemon-row:active, .favorite-card:active, .mobile-route-link:active,
+.assistant-prompts__list button:active {
   transform: translateY(var(--space-3xs));
 }
 .control.is-loading::before {
@@ -240,6 +241,46 @@ input:disabled, .control:disabled, .favorite-button:disabled { cursor: not-allow
   background: linear-gradient(to bottom, var(--color-paper-3) 0 46%, var(--color-rule-strong) 46% 54%, var(--color-paper) 54% 100%);
 }
 .empty-state--detail { min-height: 30rem; align-content: center; }
+.assistant-page { padding-block: var(--space-2xl) var(--space-3xl); }
+.assistant-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+.assistant-prompts { min-width: 0; }
+.assistant-prompts h2, .assistant-conversation > h2 { margin-bottom: var(--space-xs); font-size: var(--text-xl); }
+.assistant-prompts > p { margin-bottom: var(--space-lg); color: var(--color-muted); }
+.assistant-prompts__list { display: grid; gap: var(--space-sm); }
+.assistant-prompts__list button {
+  min-height: var(--touch-target); padding: var(--space-sm) var(--space-md);
+  border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-input);
+  background: var(--color-surface); color: var(--color-ink); cursor: pointer; font-weight: 700;
+  text-align: start; white-space: nowrap;
+  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.assistant-conversation {
+  min-width: 0; border-block: var(--rule-hair) dashed var(--color-rule);
+  background: var(--color-paper); color: var(--color-ink);
+}
+.assistant-conversation > h2 { padding: var(--space-lg) var(--space-lg) 0; }
+.message-list {
+  min-height: 22rem; display: flex; flex-direction: column; gap: var(--space-md);
+  margin: 0; padding: var(--space-lg); list-style: none;
+}
+.message {
+  max-width: min(88%, 42rem); align-self: flex-start; padding: var(--space-md);
+  border-radius: var(--radius-card); background: var(--color-paper-2); color: var(--color-ink);
+}
+.message--trainer { align-self: flex-end; background: var(--color-ink); color: var(--color-paper); }
+.message small { display: block; margin-bottom: var(--space-2xs); color: var(--color-muted); font-family: var(--font-label); }
+.message--trainer small { color: var(--color-paper-muted); }
+.message p { margin-bottom: 0; }
+.message__pokemon {
+  min-height: var(--touch-target); display: inline-flex; align-items: center; gap: var(--space-xs);
+  margin-top: var(--space-sm); font-family: var(--font-label); font-size: var(--text-sm);
+  text-decoration: underline; text-underline-offset: var(--space-3xs); white-space: nowrap;
+}
+.message__pokemon img { width: 3.5rem; height: 3.5rem; object-fit: contain; }
+.message--loading { animation: skeleton 1.4s var(--ease-in-out) infinite alternate; }
+.assistant-form { padding: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+.assistant-form label { display: block; margin-bottom: var(--space-xs); font-weight: 700; }
+.assistant-form__controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
 .stream-map {
   margin-bottom: var(--space-3xl); padding: var(--space-xl); border-radius: var(--radius-card);
   background: var(--color-ink); color: var(--color-paper);
@@ -284,7 +325,8 @@ input:disabled, .control:disabled, .favorite-button:disabled { cursor: not-allow
 @media (hover: hover) and (pointer: fine) {
   input:hover, .control:not(.control--primary):hover, .favorite-button:hover { background: var(--color-paper-2); }
   .control--primary:hover { transform: translateY(calc(var(--space-3xs) * -1)); }
-  .favorites-panel summary:hover, .favorite-card:hover, .mobile-route-link:hover { background: var(--color-paper-2); }
+  .favorites-panel summary:hover, .favorite-card:hover, .mobile-route-link:hover,
+  .assistant-prompts__list button:hover { background: var(--color-paper-2); }
   .pokemon-row:hover { background: var(--color-paper-2); color: var(--color-ink); }
   .pokemon-row.is-selected:hover { background: var(--color-accent-2-soft); color: var(--color-ink); }
 }
@@ -293,6 +335,7 @@ input:disabled, .control:disabled, .favorite-button:disabled { cursor: not-allow
   .error-banner { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
   .favorites-list { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
   .favorites-grid { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .assistant-form__controls { grid-template-columns: minmax(0, 1fr) auto; }
   .stream-map header { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: end; }
   .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -316,6 +359,8 @@ input:disabled, .control:disabled, .favorite-button:disabled { cursor: not-allow
   .nav-rail__links a.is-active span { background: var(--color-accent-2); }
   .mobile-brand, .mobile-route-link { display: none; }
   .pokedex-grid { grid-template-columns: minmax(19rem, 0.78fr) minmax(0, 1.22fr); align-items: start; }
+  .assistant-layout { grid-template-columns: minmax(14rem, 0.55fr) minmax(0, 1.45fr); align-items: start; }
+  .assistant-prompts { position: sticky; top: var(--space-lg); }
   .detail { position: sticky; top: var(--space-lg); }
   .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .flow li:not(:last-child)::after {

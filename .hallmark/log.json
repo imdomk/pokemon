@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-08-27",
+    "macrostructure": "Conversational FAQ",
+    "theme": "Hum",
+    "enrichment": "none",
+    "brief": "Free Kanto question assistant backed by PokéAPI"
+  },
+  {
     "date": "2026-08-24",
     "macrostructure": "Catalogue",
     "theme": "Hum",
